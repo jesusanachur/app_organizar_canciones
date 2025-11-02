@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.musicapp.controller.MainController" styleClass="root">
+    
+    <!-- Barra superior -->
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="15" styleClass="title-bar">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="🎵 Mi Biblioteca Musical" styleClass="title">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Canción" onAction="#mostrarDialogoNuevaCancion" 
+                        styleClass="btn-primary"/>
+                <Button text="+ Nuevo Artista" onAction="#mostrarDialogoNuevoArtista" 
+                        styleClass="btn-secondary"/>
+            </HBox>
+            
+            <!-- Barra de búsqueda -->
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search-bar">
+                <padding>
+                    <Insets top="10" right="20" bottom="15" left="20"/>
+                </padding>
+                <Label text="🔍"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar canciones, artistas o álbumes..." 
+                          HBox.hgrow="ALWAYS" styleClass="search-field"/>
+                <Button text="Buscar" onAction="#buscarCanciones" styleClass="btn-search"/>
+                <Button text="Limpiar" onAction="#limpiarBusqueda" styleClass="btn-clear"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Contenido principal -->
+    <center>
+        <VBox spacing="10" styleClass="content">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Estadísticas -->
+            <HBox spacing="20" styleClass="stats-bar">
+                <Label fx:id="lblTotalCanciones" text="Total: 0 canciones" styleClass="stat-label"/>
+                <Label fx:id="lblArtistaSeleccionado" text="" styleClass="stat-label"/>
+            </HBox>
+            
+            <!-- Tabla de canciones -->
+            <TableView fx:id="tablaCanciones" VBox.vgrow="ALWAYS" styleClass="table-view">
+                <columns>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="250"/>
+                    <TableColumn fx:id="colArtista" text="Artista" prefWidth="200"/>
+                    <TableColumn fx:id="colAlbum" text="Álbum" prefWidth="200"/>
+                    <TableColumn fx:id="colGenero" text="Género" prefWidth="120"/>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="80"/>
+                    <TableColumn fx:id="colDuracion" text="Duración" prefWidth="100"/>
+                    <TableColumn fx:id="colCalificacion" text="⭐" prefWidth="80"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+            
+            <!-- Botones de acción -->
+            <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="action-bar">
+                <Button text="✏️ Editar" onAction="#editarCancion" styleClass="btn-edit"/>
+                <Button text="🗑️ Eliminar" onAction="#eliminarCancion" styleClass="btn-delete"/>
+                <Button text="🔄 Actualizar" onAction="#cargarCanciones" styleClass="btn-refresh"/>
+            </HBox>
+        </VBox>
+    </center>
+    
+    <!-- Barra inferior -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label fx:id="lblEstado" text="Listo" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>
